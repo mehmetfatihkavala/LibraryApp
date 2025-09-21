@@ -1,0 +1,150 @@
+package com.turkcell.LibraryApp.entity;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import com.turkcell.LibraryApp.entity.enums.BookStatus;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "books")
+public class Book {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @Column(name = "title", nullable = false)
+    private String title;
+    
+    @Column(name = "isbn", nullable = false, unique = true)
+    private String isbn;
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "authorid", nullable = false)
+    private Author author;
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "categoryid", nullable = false)
+    private BookCategory category;
+    
+    @Column(name = "publicationdate")
+    private LocalDate publicationDate;
+    
+    @Column(name = "total_copies", nullable = false)
+    private Integer totalCopies = 0;
+    
+    @Column(name = "available_copies", nullable = false)
+    private Integer availableCopies = 0;
+    
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
+    private BookStatus status = BookStatus.ACTIVE;
+    
+    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<CopyBook> copyBooks;
+    
+    // Constructors
+    public Book() {}
+    
+    public Book(String title, Author author, BookCategory category, LocalDate publicationDate) {
+        this.title = title;
+        this.author = author;
+        this.category = category;
+        this.publicationDate = publicationDate;
+    }
+    
+    // Getters and Setters
+    public Long getId() {
+        return id;
+    }
+    
+    public void setId(Long id) {
+        this.id = id;
+    }
+    
+    public String getTitle() {
+        return title;
+    }
+    
+    public void setTitle(String title) {
+        this.title = title;
+    }
+    
+    public Author getAuthor() {
+        return author;
+    }
+    
+    public void setAuthor(Author author) {
+        this.author = author;
+    }
+    
+    public BookCategory getCategory() {
+        return category;
+    }
+    
+    public void setCategory(BookCategory category) {
+        this.category = category;
+    }
+    
+    public LocalDate getPublicationDate() {
+        return publicationDate;
+    }
+    
+    public void setPublicationDate(LocalDate publicationDate) {
+        this.publicationDate = publicationDate;
+    }
+    
+    public List<CopyBook> getCopyBooks() {
+        return copyBooks;
+    }
+    
+    public void setCopyBooks(List<CopyBook> copyBooks) {
+        this.copyBooks = copyBooks;
+    }
+    
+    public String getIsbn() {
+        return isbn;
+    }
+    
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
+    }
+    
+    public Integer getTotalCopies() {
+        return totalCopies;
+    }
+    
+    public void setTotalCopies(Integer totalCopies) {
+        this.totalCopies = totalCopies;
+    }
+    
+    public Integer getAvailableCopies() {
+        return availableCopies;
+    }
+    
+    public void setAvailableCopies(Integer availableCopies) {
+        this.availableCopies = availableCopies;
+    }
+    
+    public BookStatus getStatus() {
+        return status;
+    }
+    
+    public void setStatus(BookStatus status) {
+        this.status = status;
+    }
+}
